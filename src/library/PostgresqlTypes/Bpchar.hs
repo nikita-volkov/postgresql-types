@@ -37,8 +37,8 @@ import qualified TextBuilder
 -- single-byte internal type used in PostgreSQL system catalogs. The quoted @\"char\"@ type
 -- is represented by 'PostgresqlTypes.Char.Char', not by @Bpchar 1@.
 --
--- * @Bpchar n@ represents @bpchar(n)@, @char(n)@, or @character(n)@ — fixed-length, blank-padded strings
--- * 'PostgresqlTypes.Char.Char' represents @\"char\"@ (quoted) — single-byte internal type
+-- * @Bpchar n@ represents @bpchar(n)@, @char(n)@, or @character(n)@ - fixed-length, blank-padded strings
+-- * 'PostgresqlTypes.Char.Char' represents @\"char\"@ (quoted) - single-byte internal type
 --
 -- For example, @char(1)@ in SQL is @Bpchar 1@ in Haskell, while @\"char\"@ in SQL is
 -- 'PostgresqlTypes.Char.Char' in Haskell. These are completely different types in PostgreSQL.

@@ -34,8 +34,8 @@ import qualified TextBuilder
 -- __Important distinction:__ This type represents the quoted @\"char\"@ type in PostgreSQL,
 -- which is completely different from @char(n)@, @character(n)@, or @bpchar(n)@:
 --
--- * @\"char\"@ (this type) — single-byte internal type, 1 byte storage, used in system catalogs
--- * @char(n)@, @character(n)@, @bpchar(n)@ — fixed-length blank-padded strings, represented by 'PostgresqlTypes.Bpchar.Bpchar'
+-- * @\"char\"@ (this type) - single-byte internal type, 1 byte storage, used in system catalogs
+-- * @char(n)@, @character(n)@, @bpchar(n)@ - fixed-length blank-padded strings, represented by 'PostgresqlTypes.Bpchar.Bpchar'
 --
 -- For example, @\"char\"@ in SQL is 'Char' in Haskell, while @char(1)@ in SQL is
 -- @'PostgresqlTypes.Bpchar.Bpchar' 1@ in Haskell. Despite the similar names,

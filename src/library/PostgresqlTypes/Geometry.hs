@@ -35,14 +35,14 @@ import qualified TextBuilder
 -- This is what PostGIS itself guarantees and what its wire format can express, since the dimensionality is carried once, in the type header.
 -- The 'refineFromShape' and 'refineFromShapeAndSrid' constructors enforce it.
 --
--- The binary format is [EWKB](https://postgis.net/docs/using_postgis_dbmanagement.html#EWKB_EWKT) — the format @geometry_send@ emits and @geometry_recv@ accepts.
+-- The binary format is [EWKB](https://postgis.net/docs/using_postgis_dbmanagement.html#EWKB_EWKT) - the format @geometry_send@ emits and @geometry_recv@ accepts.
 -- Output is little-endian (NDR); input is accepted in either byte order.
 -- The textual format is the hexadecimal encoding of the same payload, which is what @geometry_out@ produces and @geometry_in@ accepts.
 --
 -- Unlike the built-in PostgreSQL types, @geometry@ is registered by @CREATE EXTENSION postgis@ and receives a different OID in every database.
 -- 'baseOid' and 'arrayOid' are therefore 'Nothing', and drivers are expected to resolve the OID by 'typeName' at runtime.
 --
--- __Full shape coverage.__ 'Shape' supports every geometry kind PostGIS's @geometry@ column can hold — all
+-- __Full shape coverage.__ 'Shape' supports every geometry kind PostGIS's @geometry@ column can hold - all
 -- sixteen @LWTYPE@ kinds, from the seven basic OGC shapes (@Point@, @LineString@, @Polygon@, @MultiPoint@,
 -- @MultiLineString@, @MultiPolygon@, @GeometryCollection@) through the ISO\/SQL-MM curve and surface extensions
 -- (@CircularString@, @CompoundCurve@, @CurvePolygon@, @MultiCurve@, @MultiSurface@, @PolyhedralSurface@,
@@ -64,7 +64,7 @@ data Geometry
   deriving stock (Eq, Ord)
   deriving (Show, Read, IsString) via (ViaIsPrimitive Geometry)
 
--- | One of the sixteen OGC\/ISO geometry kinds that a 'Geometry' can hold — PostGIS's complete @LWTYPE@
+-- | One of the sixteen OGC\/ISO geometry kinds that a 'Geometry' can hold - PostGIS's complete @LWTYPE@
 -- vocabulary, from the seven basic OGC shapes through the ISO\/SQL-MM curve, surface and TIN extensions.
 -- See the note on 'Geometry' for the full-coverage summary and the 'NurbsCurveShape' caveat.
 data Shape
@@ -100,7 +100,7 @@ data Shape
     -- __Caution:__ untested against any real PostGIS server. See the note on 'Geometry'.
     NurbsCurveShape NurbsCurve
   | -- | Triangulated irregular network: a homogeneous collection of triangles, each given as its
-    -- ring, matching 'TriangleShape'\'s own representation — the empty list is a triangle with no
+    -- ring, matching 'TriangleShape'\'s own representation - the empty list is a triangle with no
     -- ring at all, a non-empty one is closed with its last coordinate repeating its first.
     TinShape [[Coord]]
   | -- | Curve assembled by chaining line and arc segments end to end.
@@ -135,7 +135,7 @@ data Shape
 
 -- | Coordinate in one of the four dimensionalities PostGIS supports.
 --
--- @Z@ is an elevation, @M@ is a measure — an application-defined value interpolated along the geometry.
+-- @Z@ is an elevation, @M@ is a measure - an application-defined value interpolated along the geometry.
 data Coord
   = -- | 2D.
     XyCoord
@@ -186,7 +186,7 @@ data NurbsCurve
 
 -- | One continuous curve segment: the building block of a 'CompoundCurveShape'.
 --
--- Deliberately does not reuse 'Shape' — see the Haddock on 'CompoundCurveShape' for why.
+-- Deliberately does not reuse 'Shape' - see the Haddock on 'CompoundCurveShape' for why.
 data CurveSegment
   = -- | Straight segment, wire-compatible with 'LineStringShape'.
     LineSegment [Coord]
@@ -475,7 +475,7 @@ nurbsCurveBaseTypeCode = 21
 -- this can't be checked against real server output. The @+1000@\/@+2000@\/@+3000@ offsets are given
 -- directly by the ticket that specified this feature, and the "no offset means 2D" reading follows
 -- the same SQL/MM scheme PostGIS already uses for its other ISO curve\/surface type codes (e.g.
--- @CircularString@ = 8, @CompoundCurve@ = 9, none of which this codebase implements) — those, too,
+-- @CircularString@ = 8, @CompoundCurve@ = 9, none of which this codebase implements) - those, too,
 -- carry no offset for their bare 2D form. If PostGIS's actual NURBS implementation turns out to
 -- reserve 0 for something other than XY, only this function and 'isoOffsetToDim' need to change.
 isoDimOffset :: Dim -> Word32
@@ -642,8 +642,8 @@ writeNurbsCurve (NurbsCurve degree controlPoints knots) =
   where
     writeDouble = Write.lWord64 . castDoubleToWord64
 
--- | Encode one control point: its own (redundant, but ISO-mandated) byte-order marker — always NDR,
--- matching the rest of this encoder — then its coordinates, then the weight flag byte. A weight of
+-- | Encode one control point: its own (redundant, but ISO-mandated) byte-order marker - always NDR,
+-- matching the rest of this encoder - then its coordinates, then the weight flag byte. A weight of
 -- exactly @1.0@ is the default and is written as flag @0@ with the weight omitted; any other value,
 -- including @0.0@, is written explicitly as flag @1@ followed by the weight.
 writeNurbsControlPoint :: (Coord, Double) -> Write.Write
@@ -844,7 +844,7 @@ readNurbsCurve byteOrder dim = do
     readDouble = castWord64ToDouble <$> readWord64 byteOrder
 
 -- | Decode one control point: its own (redundant, but ISO-mandated) byte-order marker, then its
--- coordinates in that byte order, then a weight flag byte — @0@ means the default weight @1.0@
+-- coordinates in that byte order, then a weight flag byte - @0@ means the default weight @1.0@
 -- (omitted on the wire), @1@ means an explicit weight follows.
 readNurbsControlPoint :: Dim -> ExceptT DecodingError PtrPeeker.Variable (Coord, Double)
 readNurbsControlPoint dim = do
@@ -912,7 +912,7 @@ shapeGen dim size =
     -- expand into a list of the ambient size. Left unscaled, a list-of-lists like this multiplies
     -- the size parameter against itself instead of dividing it up, so it's wrapped in
     -- 'QuickCheck.scale' to shrink each member's budget the same way 'subSize' already does for
-    -- 'GeometryCollectionShape' below — otherwise a single 'Geometry' at the default QuickCheck size
+    -- 'GeometryCollectionShape' below - otherwise a single 'Geometry' at the default QuickCheck size
     -- can carry hundreds of thousands of coordinates.
     compound =
       [ MultiLineStringShape <$> QuickCheck.listOf (lineStringCoordsGen dim),

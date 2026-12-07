@@ -328,8 +328,8 @@ spec = do
     --
     -- Byte-order marker NDR (01), type 10 (CurvePolygon), no flags (0A000000), ring count 2
     -- (02000000), then each ring as a full sub-geometry: a LineString (type 2) of 5 coordinates
-    -- forming the square (0,0)-(4,0)-(4,4)-(0,4)-(0,0), and a CompoundCurve (type 9) of 2 members — a
-    -- LineString from (1,1) to (2,1), then a CircularString through (2,1), (2,2), (1,1) — closing the
+    -- forming the square (0,0)-(4,0)-(4,4)-(0,4)-(0,0), and a CompoundCurve (type 9) of 2 members - a
+    -- LineString from (1,1) to (2,1), then a CircularString through (2,1), (2,2), (1,1) - closing the
     -- ring back on its start.
     let curvePolygonHex =
           "010A000000020000000102000000050000000000000000000000000000000000000000000000000010400000000000000000000000000000104000000000000010400000000000000000000000000000104000000000000000000000000000000000010900000002000000010200000002000000000000000000F03F000000000000F03F0000000000000040000000000000F03F0108000000030000000000000000000040000000000000F03F00000000000000400000000000000040000000000000F03F000000000000F03F"
