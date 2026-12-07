@@ -3,10 +3,10 @@ module PostgresqlTypes.TsvectorSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import qualified Data.Text as Text
 import qualified PostgresqlTypes.Tsvector as Tsvector
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

@@ -4,10 +4,10 @@ import qualified Data.Aeson as Aeson
 import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import qualified PostgresqlTypes.Jsonb as Jsonb
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

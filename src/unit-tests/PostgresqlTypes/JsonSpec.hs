@@ -4,10 +4,10 @@ import qualified Data.Aeson as Aeson
 import Data.Data (Proxy (Proxy))
 import qualified Data.Vector as Vector
 import qualified PostgresqlTypes.Json as Json
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

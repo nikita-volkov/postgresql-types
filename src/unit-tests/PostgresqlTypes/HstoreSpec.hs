@@ -3,10 +3,10 @@ module PostgresqlTypes.HstoreSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import qualified Data.Map.Strict as Map
 import qualified PostgresqlTypes.Hstore as Hstore
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

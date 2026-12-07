@@ -2,10 +2,10 @@ module PostgresqlTypes.Float8Spec (spec) where
 
 import Data.Data (Proxy (Proxy))
 import qualified PostgresqlTypes.Float8 as Float8
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

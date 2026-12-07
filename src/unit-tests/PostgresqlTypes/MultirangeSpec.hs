@@ -3,10 +3,10 @@ module PostgresqlTypes.MultirangeSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import qualified PostgresqlTypes.Int4 as Int4
 import qualified PostgresqlTypes.Multirange as Multirange
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

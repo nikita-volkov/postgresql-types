@@ -6,13 +6,13 @@ import Data.Proxy
 import Data.Tagged
 import qualified Data.Text as Text
 import qualified PostgresqlTypes.Algebra
+import Prelude
 import qualified PtrPeeker
 import qualified PtrPoker.Write
 import Test.Hspec
 import Test.QuickCheck
 import qualified Test.QuickCheck.Classes as Laws
 import qualified TextBuilder
-import Prelude
 
 -- | Test textual encoder/decoder roundtrip
 testIsPrimitive ::

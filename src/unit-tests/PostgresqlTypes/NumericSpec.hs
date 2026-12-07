@@ -6,12 +6,12 @@ import qualified Data.Scientific as Scientific
 import Data.Typeable (Typeable, typeRep)
 import qualified GHC.TypeLits as TypeLits
 import qualified PostgresqlTypes.Numeric as Numeric
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified Test.QuickCheck as QuickCheck
 import Test.QuickCheck.Instances ()
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

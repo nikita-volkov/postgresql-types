@@ -3,10 +3,10 @@ module PostgresqlTypes.CircleSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import qualified PostgresqlTypes.Circle as Circle
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

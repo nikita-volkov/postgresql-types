@@ -5,11 +5,11 @@ import Data.Data (Proxy (Proxy))
 import Data.Int
 import qualified PostgresqlTypes.Algebra
 import qualified PostgresqlTypes.Money as Money
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified TextBuilder
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

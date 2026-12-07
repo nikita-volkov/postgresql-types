@@ -4,10 +4,10 @@ import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import qualified Data.Vector.Unboxed as VU
 import qualified PostgresqlTypes.Varbit as Varbit
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

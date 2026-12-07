@@ -7,11 +7,11 @@ import Data.Maybe
 import qualified Data.Time as Time
 import qualified PostgresqlTypes.Algebra
 import qualified PostgresqlTypes.Time as PgTime
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import Test.QuickCheck.Instances ()
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

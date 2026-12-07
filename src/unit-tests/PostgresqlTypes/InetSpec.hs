@@ -4,11 +4,11 @@ import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import Data.Word
 import qualified PostgresqlTypes.Inet as Inet
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified Test.QuickCheck as QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

@@ -5,10 +5,10 @@ import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import Data.Word
 import qualified PostgresqlTypes.Cidr as Cidr
+import Prelude
 import Test.Hspec
 import Test.QuickCheck hiding ((.&.))
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

@@ -10,11 +10,11 @@ import qualified Data.Text as Text
 import qualified PostgresqlTypes.Algebra
 import PostgresqlTypes.Geometry (Coord (..), Curve (..), CurveSegment (..), Geometry, NurbsCurve (..), Shape (..), Surface (..))
 import qualified PostgresqlTypes.Geometry as Geometry
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified TextBuilder
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

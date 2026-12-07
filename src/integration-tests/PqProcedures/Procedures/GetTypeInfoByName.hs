@@ -11,8 +11,8 @@ import Data.Word
 import qualified Database.PostgreSQL.LibPQ as Pq
 import PqProcedures.Algebra
 import PqProcedures.Procedures.RunStatement
-import qualified PtrPeeker
 import Prelude
+import qualified PtrPeeker
 
 newtype GetTypeInfoByNameParams = GetTypeInfoByNameParams
   { name :: Text

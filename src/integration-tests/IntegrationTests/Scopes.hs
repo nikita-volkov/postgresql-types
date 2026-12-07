@@ -15,10 +15,10 @@ import qualified Data.Text.Encoding as Text.Encoding
 import Data.Typeable
 import Data.Word
 import qualified Database.PostgreSQL.LibPQ as Pq
+import Prelude
 import Test.Hspec
 import qualified TestcontainersPostgresql
 import qualified TextBuilder
-import Prelude
 
 withContainer :: Text -> SpecWith (Text, Word16) -> Spec
 withContainer tagName =

@@ -4,10 +4,10 @@ import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import Data.Word
 import qualified PostgresqlTypes.Char as PgChar
+import Prelude hiding (Char)
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude hiding (Char)
 
 spec :: Spec
 spec = do

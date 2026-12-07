@@ -11,13 +11,13 @@ import qualified Data.Text.Encoding as Text.Encoding
 import qualified Database.PostgreSQL.LibPQ as Pq
 import qualified PostgresqlTypes.Algebra
 import qualified PqProcedures as Procedures
+import Prelude
 import qualified PtrPeeker
 import qualified PtrPoker.Write
 import Test.Hspec
 import Test.QuickCheck ((.&&.), (===))
 import qualified Test.QuickCheck as QuickCheck
 import qualified TextBuilder
-import Prelude
 
 mappingSpec ::
   forall a.

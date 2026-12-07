@@ -3,10 +3,10 @@ module PostgresqlTypes.LineSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import Data.Maybe
 import qualified PostgresqlTypes.Line as Line
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

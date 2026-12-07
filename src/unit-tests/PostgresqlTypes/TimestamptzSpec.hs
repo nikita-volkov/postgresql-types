@@ -3,10 +3,10 @@ module PostgresqlTypes.TimestamptzSpec (spec) where
 import Data.Data (Proxy (Proxy))
 import qualified Data.Time as Time
 import qualified PostgresqlTypes.Timestamptz as Timestamptz
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

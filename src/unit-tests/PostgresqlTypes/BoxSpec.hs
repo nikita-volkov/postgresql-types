@@ -2,10 +2,10 @@ module PostgresqlTypes.BoxSpec (spec) where
 
 import Data.Data (Proxy (Proxy))
 import qualified PostgresqlTypes.Box as Box
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do

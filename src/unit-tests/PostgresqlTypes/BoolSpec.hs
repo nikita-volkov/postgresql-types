@@ -3,10 +3,10 @@ module PostgresqlTypes.BoolSpec (spec) where
 import qualified Data.Bool
 import Data.Data (Proxy (Proxy))
 import qualified PostgresqlTypes.Bool as Bool
+import Prelude
 import Test.Hspec
 import Test.QuickCheck
 import qualified UnitTests.Scripts as Scripts
-import Prelude
 
 spec :: Spec
 spec = do
