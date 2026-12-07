@@ -44,6 +44,10 @@ instance IsRangeElement Int8 where
   rangeTypeName = Tagged "int8range"
   rangeBaseOid = Tagged (Just 3926)
   rangeArrayOid = Tagged (Just 3927)
+  rangeElementSuccessor =
+    Just \value ->
+      let Int8 raw = value
+       in if raw == maxBound then Nothing else Just (Int8 (succ raw))
 
 -- | Mapping to @int8multirange@ type.
 instance IsMultirangeElement Int8 where

@@ -107,22 +107,26 @@ instance (IsRangeElement a, Arbitrary a, Ord a) => Arbitrary (Multirange a) wher
             lowerInfinity <- arbitrary
             upperInfinity <- arbitrary
             numRanges <- QuickCheck.chooseInt (0, max 0 size)
-            let numBounds =
-                  numRanges * 2 + bool 1 0 lowerInfinity + bool 1 0 upperInfinity
-            bounds <- QuickCheckGen.setOfSize numBounds (arbitrary @a)
-            let preparedBounds =
-                  mconcat
-                    [ if lowerInfinity then [Nothing] else [],
-                      fmap Just (Set.toList bounds),
-                      if upperInfinity then [Nothing] else []
-                    ]
-                pairs =
-                  PostgresqlTypes.Multirange.List.toPairs preparedBounds
-                ranges =
-                  fmap (uncurry Range.normalizeBounded) pairs :: [Range a]
-
+            -- Leave a free bound between the neighbouring ranges so that they never touch.
+            bounds <- QuickCheckGen.setOfSize (numRanges * 2) (arbitrary @a)
+            inclusivities <- QuickCheck.vectorOf (numRanges * 2) ((,) <$> arbitrary <*> arbitrary)
+            let indexed =
+                  zip
+                    [0 :: Int ..]
+                    ( zip
+                        (PostgresqlTypes.Multirange.List.toPairsLeavingGaps (Set.toList bounds))
+                        inclusivities
+                    )
+                lastIndex = length indexed - 1
+                -- A discrete subtype may shift an exclusive bound to its successor, which stays within the gap.
+                refine i ((lower, upper), (lowerInclusive, upperInclusive)) =
+                  Range.refine
+                    (if lowerInfinity && i == 0 then Nothing else Just lower)
+                    lowerInclusive
+                    (if upperInfinity && i == lastIndex then Nothing else Just upper)
+                    upperInclusive
             pure
-              (Multirange (Vector.fromList ranges))
+              (Multirange (Vector.fromList (mapMaybe (uncurry refine) indexed)))
         )
       ]
 

@@ -44,6 +44,7 @@ instance IsRangeElement Int4 where
   rangeTypeName = Tagged "int4range"
   rangeBaseOid = Tagged (Just 3904)
   rangeArrayOid = Tagged (Just 3905)
+  rangeElementSuccessor = Just (\value -> if value == maxBound then Nothing else Just (succ value))
 
 -- | Mapping to @int4multirange@ type.
 instance IsMultirangeElement Int4 where
