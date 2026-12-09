@@ -35,6 +35,19 @@ spec = do
     Scripts.testIsPrimitive (Proxy @(Range.Range Int4.Int4))
 
   describe "Range Int4" do
+    it "preserves valid canonical bounds and rejects empty or reversed bounds" do
+      property \(lower :: Int4.Int4) (upper :: Int4.Int4) ->
+        case Range.refine (Just lower) True (Just upper) False of
+          Nothing -> lower >= upper
+          Just range ->
+            lower < upper
+              && Range.fold
+                False
+                (const (const False))
+                (const (const False))
+                (\actualLower lowerInclusive actualUpper upperInclusive -> actualLower == Just lower && lowerInclusive && actualUpper == Just upper && not upperInclusive)
+                range
+
     it "has Eq instance" do
       property \(r1 :: Range.Range Int4.Int4) ->
         (r1 == r1)
@@ -108,6 +121,22 @@ spec = do
             Write.toByteString (Alg.binaryEncoder value) `shouldBe` expected
 
     describe "numrange" do
+      it "preserves canonical bounds for a continuous subtype" do
+        let lower = num "1"
+            upper = num "2"
+        case Range.refine (Just lower) True (Just upper) False of
+          Nothing -> expectationFailure "Expected a non-empty range"
+          Just range ->
+            Range.fold
+              False
+              (const (const False))
+              (const (const False))
+              (\actualLower lowerInclusive actualUpper upperInclusive -> actualLower == Just lower && lowerInclusive && actualUpper == Just upper && not upperInclusive)
+              range
+              `shouldBe` True
+        Range.refine (Just lower) True (Just lower) False `shouldBe` Nothing
+        Range.refine (Just upper) True (Just lower) False `shouldBe` Nothing
+
       describe "decodes the bound inclusivity, which PostgreSQL does not normalize for a continuous subtype" do
         decodingText @Numrange "(1,2]" "(1,2]"
         decodingText @Numrange "[1,1]" "[1,1]"

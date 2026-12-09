@@ -295,6 +295,9 @@ normalize lowerValue lowerInclusive upperValue upperInclusive =
 --
 -- A bound is 'Nothing' when it is unbounded, in which case its inclusivity is irrelevant.
 refine :: forall a. (IsRangeElement a) => Maybe a -> Bool -> Maybe a -> Bool -> Maybe (Range a)
+refine (Just lower) True (Just upper) False
+  | lower > upper || lower == upper = Nothing
+  | otherwise = Just (BoundedRange lower upper True False)
 refine lowerValue lowerInclusive upperValue upperInclusive =
   let successor = rangeElementSuccessor @a
       -- Canonicalize a discrete subtype: an exclusive lower bound or an inclusive upper one
