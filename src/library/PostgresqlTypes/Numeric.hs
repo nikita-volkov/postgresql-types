@@ -160,15 +160,14 @@ instance (TypeLits.KnownNat precision, TypeLits.KnownNat scale) => IsPrimitive (
           ]
 
 instance (TypeLits.KnownNat precision, TypeLits.KnownNat scale) => IsBinaryPrimitive (Numeric precision scale) where
+  {-# INLINE binaryEncoder #-}
   binaryEncoder = \case
     ScientificNumeric x ->
-      mconcat
-        [ Write.bWord16 (fromIntegral componentsAmount),
-          Write.bWord16 (fromIntegral pointIndex),
-          flag,
-          Write.bWord16 (fromIntegral trimmedExponent),
-          foldMap Write.bWord16 components
-        ]
+      Write.bWord16 (fromIntegral componentsAmount)
+        <> Write.bWord16 (fromIntegral pointIndex)
+        <> flag
+        <> Write.bWord16 (fromIntegral trimmedExponent)
+        <> foldMap Write.bWord16 components
       where
         componentsAmount =
           length components

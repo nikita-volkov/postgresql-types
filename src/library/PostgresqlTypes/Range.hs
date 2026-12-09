@@ -119,29 +119,24 @@ instance (IsRangeElement a) => IsPrimitive (Range a) where
           <|> textualDecoder @a
 
 instance (IsRangeElement a, IsBinaryPrimitive a) => IsBinaryPrimitive (Range a) where
+  {-# INLINE binaryEncoder #-}
   binaryEncoder = \case
     EmptyRange ->
       Write.word8 0b00000001
     UnboundedRange -> Write.word8 0b00011000
     LowerBoundedRange lowerValue lowerInclusive ->
-      mconcat
-        [ Write.word8 (if lowerInclusive then 0b00010010 else 0b00010000),
-          renderBound lowerValue
-        ]
+      Write.word8 (if lowerInclusive then 0b00010010 else 0b00010000)
+        <> renderBound lowerValue
     UpperBoundedRange upperValue upperInclusive ->
-      mconcat
-        [ Write.word8 (if upperInclusive then 0b00001100 else 0b00001000),
-          renderBound upperValue
-        ]
+      Write.word8 (if upperInclusive then 0b00001100 else 0b00001000)
+        <> renderBound upperValue
     BoundedRange lowerValue upperValue lowerInclusive upperInclusive ->
-      mconcat
-        [ Write.word8
-            ( (if lowerInclusive then 0b00000010 else 0)
-                .|. (if upperInclusive then 0b00000100 else 0)
-            ),
-          renderBound lowerValue,
-          renderBound upperValue
-        ]
+      Write.word8
+        ( (if lowerInclusive then 0b00000010 else 0)
+            .|. (if upperInclusive then 0b00000100 else 0)
+        )
+        <> renderBound lowerValue
+        <> renderBound upperValue
     where
       renderBound bound =
         let write = binaryEncoder bound

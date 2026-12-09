@@ -22,6 +22,7 @@ import qualified PtrPeeker
 import qualified PtrPoker.Write as Write
 import qualified Test.QuickCheck as QuickCheck
 import qualified TextBuilder
+import qualified TimeExtras.TimeOfDay as TimeOfDay
 
 -- | PostgreSQL @time@ type. Time of day (without time zone).
 --
@@ -91,8 +92,7 @@ toMicroseconds (Time microseconds) = microseconds
 -- | Convert PostgreSQL 'Time' to 'Time.TimeOfDay'.
 toTimeOfDay :: Time -> Time.TimeOfDay
 toTimeOfDay (Time microseconds) =
-  let diffTime = fromIntegral microseconds / 1_000_000
-   in Time.timeToTimeOfDay diffTime
+  TimeOfDay.fromMicroseconds64 microseconds
 
 -- * Constructors
 

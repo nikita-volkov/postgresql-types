@@ -22,6 +22,7 @@ import qualified PtrPeeker
 import qualified PtrPoker.Write as Write
 import qualified Test.QuickCheck as QuickCheck
 import qualified TextBuilder
+import qualified TimeExtras.TimeOfDay as TimeOfDay
 
 -- | PostgreSQL @timestamp@ type. Date and time (without time zone).
 --
@@ -149,8 +150,9 @@ toMicroseconds (Timestamp micros) = micros
 -- | Convert PostgreSQL 'Timestamp' to 'Time.LocalTime'.
 toLocalTime :: Timestamp -> Time.LocalTime
 toLocalTime (Timestamp micros) =
-  let diffTime = fromIntegral micros / 1_000_000
-   in Time.addLocalTime diffTime postgresTimestampEpoch
+  let (days, dayMicros) = micros `divMod` 86_400_000_000
+      day = Time.addDays (fromIntegral days) (Time.localDay postgresTimestampEpoch)
+   in Time.LocalTime day (TimeOfDay.fromMicroseconds64 dayMicros)
 
 -- * Constructors
 

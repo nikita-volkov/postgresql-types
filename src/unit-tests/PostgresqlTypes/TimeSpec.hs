@@ -54,6 +54,10 @@ spec = do
             result = PgTime.refineFromTimeOfDay tod
         result `shouldSatisfy` isJust
 
+      it "accepts 24:00:00" do
+        let tod = Time.TimeOfDay 24 0 0
+        fmap PgTime.toTimeOfDay (PgTime.refineFromTimeOfDay tod) `shouldBe` Just tod
+
   describe "Accessors" do
     describe "toMicroseconds" do
       it "extracts microseconds value" do
@@ -65,6 +69,13 @@ spec = do
         let pgTime = PgTime.normalizeFromMicroseconds 43_200_000_000 -- noon
             tod = PgTime.toTimeOfDay pgTime
         tod `shouldBe` Time.TimeOfDay 12 0 0
+
+      it "preserves the end of day" do
+        PgTime.toTimeOfDay maxBound `shouldBe` Time.TimeOfDay 24 0 0
+
+      it "preserves microseconds before the end of day" do
+        PgTime.toTimeOfDay (PgTime.normalizeFromMicroseconds 86_399_999_999)
+          `shouldBe` Time.TimeOfDay 23 59 59.999999
 
   describe "Edge Cases" do
     it "textual decoder accepts 24:00:00" do
@@ -93,6 +104,12 @@ spec = do
       result `shouldSatisfy` isRight
 
   describe "Property Tests" do
+    it "matches the existing conversion before the end of day" do
+      property \(pgTime :: PgTime.Time) ->
+        let micros = PgTime.toMicroseconds pgTime
+         in micros < 86_400_000_000 ==>
+              PgTime.toTimeOfDay pgTime === Time.timeToTimeOfDay (fromIntegral micros / 1_000_000)
+
     it "roundtrips through toMicroseconds and normalizeFromMicroseconds" do
       property \(pgTime :: PgTime.Time) ->
         let micros = PgTime.toMicroseconds pgTime

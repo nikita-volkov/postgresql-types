@@ -1,12 +1,16 @@
 module PostgresqlTypes.NumericSpec (spec) where
 
 import Control.Monad
+import qualified Data.ByteString as ByteString
+import Data.Maybe (isJust)
 import Data.Proxy (Proxy (..))
 import qualified Data.Scientific as Scientific
 import Data.Typeable (Typeable, typeRep)
 import qualified GHC.TypeLits as TypeLits
+import qualified PostgresqlTypes.Algebra as Algebra
 import qualified PostgresqlTypes.Numeric as Numeric
 import Prelude
+import qualified PtrPoker.Write as Write
 import Test.Hspec
 import Test.QuickCheck
 import qualified Test.QuickCheck as QuickCheck
@@ -21,6 +25,12 @@ spec = do
   describe "IsPrimitive laws" do
     Scripts.testIsPrimitive (Proxy @(Numeric.Numeric 0 0))
 
+  describe "Binary representation" do
+    it "encodes signed fractional components in network order" do
+      let value = Numeric.normalizeFromScientific @0 @0 (Scientific.scientific (-12345) (-2))
+          bytes = ByteString.pack [0, 2, 0, 0, 0x40, 0, 0, 4, 0, 123, 0x11, 0x94]
+      Write.toByteString (Algebra.binaryEncoder value) `shouldBe` bytes
+
   describe "By precision and scale" do
     byPrecisionAndScale (Proxy @0) (Proxy @0)
     byPrecisionAndScale (Proxy @10) (Proxy @4)
@@ -28,6 +38,12 @@ spec = do
     byPrecisionAndScale (Proxy @5) (Proxy @0)
 
   describe "clamping and validation" do
+    it "validates precision around decimal digit boundaries" do
+      property $
+        forAll (choose (-200000, 200000)) \coefficient ->
+          isJust (Numeric.refineFromScientific @5 @0 (Scientific.scientific coefficient 0))
+            === (abs coefficient < 100000)
+
     it "clamps to scale and precision for Numeric(5,2)" do
       let input = Scientific.scientific 999999 (-3) -- 999.999
           normalized = Numeric.normalizeFromScientific @5 @2 input

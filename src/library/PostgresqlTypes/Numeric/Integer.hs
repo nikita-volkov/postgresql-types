@@ -8,8 +8,12 @@ countDigits :: Integer -> Int
 countDigits 0 = 1
 countDigits n = go (abs n) 0
   where
-    go 0 acc = acc
-    go x acc = go (x `div` 10) (acc + 1)
+    go x acc
+      | x >= 10000 = go (x `div` 10000) (acc + 4)
+      | x >= 1000 = acc + 4
+      | x >= 100 = acc + 3
+      | x >= 10 = acc + 2
+      | otherwise = acc + 1
 
 {-# INLINE extractComponents #-}
 extractComponents :: Integer -> [Word16]

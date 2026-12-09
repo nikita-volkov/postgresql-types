@@ -49,22 +49,16 @@ instance IsPrimitive Uuid where
       Just uuid -> pure (Uuid uuid)
 
 instance IsBinaryPrimitive Uuid where
+  {-# INLINE binaryEncoder #-}
   binaryEncoder (Uuid uuid) =
-    case Data.UUID.toWords uuid of
-      (w1, w2, w3, w4) ->
-        mconcat
-          [ Write.bWord32 w1,
-            Write.bWord32 w2,
-            Write.bWord32 w3,
-            Write.bWord32 w4
-          ]
+    case Data.UUID.toWords64 uuid of
+      (high, low) ->
+        Write.bWord64 high <> Write.bWord64 low
   binaryDecoder = PtrPeeker.fixed do
     (Right . Uuid)
-      <$> ( Data.UUID.fromWords
-              <$> PtrPeeker.beUnsignedInt4
-              <*> PtrPeeker.beUnsignedInt4
-              <*> PtrPeeker.beUnsignedInt4
-              <*> PtrPeeker.beUnsignedInt4
+      <$> ( Data.UUID.fromWords64
+              <$> PtrPeeker.beUnsignedInt8
+              <*> PtrPeeker.beUnsignedInt8
           )
 
 -- * Accessors

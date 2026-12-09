@@ -149,6 +149,12 @@ spec = do
         decodingBinary @Int4range (encodeBinary @Int4.Int4 0b00010010 [Int4.Int4 3]) "[3,)"
         encodingBinary (Range.normalize (Just (Int4.Int4 3)) True Nothing False :: Int4range) (encodeBinary @Int4.Int4 0b00010010 [Int4.Int4 3])
 
+      describe "encodes each bound shape in binary" do
+        encodingBinary (Range.empty :: Int4range) (ByteString.pack [0b00000001])
+        encodingBinary (Range.unbounded :: Int4range) (ByteString.pack [0b00011000])
+        encodingBinary (Range.normalize Nothing False (Just (Int4.Int4 8)) False :: Int4range) (encodeBinary @Int4.Int4 0b00001000 [Int4.Int4 8])
+        encodingBinary (Range.normalize (Just (Int4.Int4 3)) True (Just (Int4.Int4 8)) False :: Int4range) (encodeBinary @Int4.Int4 0b00000010 [Int4.Int4 3, Int4.Int4 8])
+
       describe "rejects an empty range expressed as bounds, which PostgreSQL never renders" do
         rejectingText (Alg.textualDecoder @Int4range) "(1,1]"
 
